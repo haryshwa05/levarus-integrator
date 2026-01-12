@@ -1,0 +1,222 @@
+<div id="wrapper">
+    <div class="content-area">
+        <div class="container-fluid">
+            <div class="main">
+                <div class="top-section-container">
+                    <div class="stats-container">
+                        <div class="header-container">
+                            <button class="back-button" (click)="goBack()">
+                                <span class="material-symbols-outlined">arrow_back_ios_new</span>
+                            </button>
+                        </div>
+                        <div class="stats-grid">
+                            <!-- Cards remain here -->
+                            <div class="stat-card">
+                                <div class="stat-info">
+                                    <p class="stat-title">Server Uptime</p>
+                                    <p class="stat-value">24:49:34</p>
+                                </div>
+                                <div class="stat-icon-wrapper">
+                                    <div class="stat-icon">
+                                        <span class="material-symbols-outlined">database</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-info">
+                                    <p class="stat-title">API Latency</p>
+                                    <p class="stat-value">0.1 MS</p>
+                                </div>
+                                <div class="stat-icon-wrapper">
+                                    <div class="stat-icon">
+                                        <span class="material-symbols-outlined">api</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-info">
+                                    <p class="stat-title">Batch Job Failures</p>
+                                    <p class="stat-value">2</p>
+                                </div>
+                                <div class="stat-icon-wrapper">
+                                    <div class="stat-icon">
+                                        <span class="material-symbols-outlined">computer_cancel</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-info">
+                                    <p class="stat-title">Transaction Processing Queue (Backlogs)</p>
+                                    <p class="stat-value">5</p>
+                                </div>
+                                <div class="stat-icon-wrapper">
+                                    <div class="stat-icon">
+                                        <span class="material-symbols-outlined">lan</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="box alerts-list-container" style="flex-grow: 1;">
+                        <h3 class="list-header">Recent Alerts</h3>
+                        <ul class="alerts-list">
+                            <li class="alert-item">
+                                <span class="material-symbols-outlined alert-icon">report</span>
+                                <div class="alert-content">
+                                    <p class="alert-message">Unusual Transaction Volumes</p>
+                                    <p class="alert-sub-message">3 Spike in 12598 transactions</p>
+                                </div>
+                                <p class="alert-timestamp">2 minutes ago</p>
+                            </li>
+                            <li class="alert-item">
+                                <span class="material-symbols-outlined alert-icon">credit_card</span>
+                                <div class="alert-content">
+                                    <p class="alert-message">Outlier Transactions</p>
+                                    <p class="alert-sub-message">Sudden high-value transactions at 5 PM<br>Cross-border transfers exceeding usual patterns for today</p>
+                                </div>
+                                <p class="alert-timestamp">15 minutes ago</p>
+                            </li>
+                            <li class="alert-item">
+                                <span class="material-symbols-outlined alert-icon">lock</span>
+                                <div class="alert-content">
+                                    <p class="alert-message">Failed Transactions</p>
+                                    <p class="alert-sub-message">By channel (ATM-4, Mobile-0, Branch-0)<br>By reason (timeout-3, account error-1.)</p>
+                                </div>
+                                <p class="alert-timestamp">1 hour ago</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bottom-section-container">
+                    <div class="row mt-4">
+                        <div class="col-md-5">
+                            <div class="box columnbox">
+                                <div id="barchart">
+                                    <apx-chart #barchart
+                                        [series]="barChartOptions.series!"
+                                        [chart]="barChartOptions.chart!"
+                                        [xaxis]="barChartOptions.xaxis!"
+                                        [stroke]="barChartOptions.stroke!"
+                                        [dataLabels]="barChartOptions.dataLabels!"
+                                        [plotOptions]="barChartOptions.plotOptions!"
+                                        [yaxis]="barChartOptions.yaxis!"
+                                        [tooltip]="barChartOptions.tooltip!"
+                                        [colors]="barChartOptions.colors!"
+                                        [title]="barChartOptions.title!"
+                                        [subtitle]="barChartOptions.subtitle!"
+                                    ></apx-chart>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-7">
+                            <div class="box line-chart-container">
+                                <div id="areachart">
+                                    <apx-chart #areachart
+                                        [series]="areaChartOptions.series!"
+                                        [chart]="areaChartOptions.chart!"
+                                        [xaxis]="areaChartOptions.xaxis!"
+                                        [yaxis]="areaChartOptions.yaxis!"
+                                        [title]="areaChartOptions.title!"
+                                        [dataLabels]="areaChartOptions.dataLabels!"
+                                        [markers]="areaChartOptions.markers!"
+                                        [fill]="areaChartOptions.fill!"
+                                        [tooltip]="areaChartOptions.tooltip!"
+                                        [legend]="areaChartOptions.legend!"
+                                        [colors]="areaChartOptions.colors!"
+                                    ></apx-chart>
+                                </div>
+                                <div class="custom-chart-controls">
+                                    <button class="chart-control-btn" (click)="toggleSeries('KATS')" [class.active]="activeChartSeries.KATS">
+                                        KATS
+                                        <div class="color-indicator" style="background-color: #008FFB;"></div>
+                                    </button>
+                                    <button class="chart-control-btn" (click)="toggleSeries('REPS')" [class.active]="activeChartSeries.REPS">
+                                        REPS
+                                        <div class="color-indicator" style="background-color: #00E396;"></div>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mt-4">
+                        <div class="col-md-5">
+                            <div class="box radialbox">
+                                <h3 class="list-header" style="position: absolute; top: 10px; left: 25px;">Suspicious Transaction</h3>
+                                <div class="custom-chart-legend">
+                                    <div class="legend-item">
+                                        <span class="legend-color-box" style="background-color: #008FFB;"></span>
+                                        <span class="legend-label">Blacklisted Name</span>
+                                    </div>
+                                    <div class="legend-item">
+                                        <span class="legend-color-box" style="background-color: #00E396;"></span>
+                                        <span class="legend-label">User Limit Breached</span>
+                                    </div>
+                                </div>
+                                <div id="circlechart">
+                                    <apx-chart #circlechart [series]="circleChartOptions.series!"
+                                        [chart]="circleChartOptions.chart!" [labels]="circleChartOptions.labels!"
+                                        [plotOptions]="circleChartOptions.plotOptions!"
+                                        [legend]="circleChartOptions.legend!" [fill]="circleChartOptions.fill!"></apx-chart>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-7">
+                            <div class="box" style="padding: 0;">
+                                <h3 class="list-header" style="padding: 1.5rem 1.5rem 0; margin-bottom: 0;">Case Summary</h3>
+                                <div class="mt-4" style="padding: 0 1.5rem 1.5rem;">
+                                    <div id="progress1">
+                                        <apx-chart #progress1 [series]="progress1ChartOptions.series!"
+                                            [chart]="progress1ChartOptions.chart!"
+                                            [plotOptions]="progress1ChartOptions.plotOptions!"
+                                            [stroke]="progress1ChartOptions.stroke!"
+                                            [title]="progress1ChartOptions.title!"
+                                            [subtitle]="progress1ChartOptions.subtitle!"
+                                            [tooltip]="progress1ChartOptions.tooltip!"
+                                            [xaxis]="progress1ChartOptions.xaxis!" [yaxis]="progress1ChartOptions.yaxis!"
+                                            [fill]="progress1ChartOptions.fill!"></apx-chart>
+                                    </div>
+                                </div>
+                                <div class="mt-4" style="margin-top: 0 !important; padding: 0 1.5rem 1.5rem;">
+                                    <div id="progress2">
+                                        <apx-chart #progress2 [series]="progress2ChartOptions.series!"
+                                            [chart]="progress2ChartOptions.chart!"
+                                            [plotOptions]="progress2ChartOptions.plotOptions!"
+                                            [stroke]="progress2ChartOptions.stroke!"
+                                            [title]="progress2ChartOptions.title!"
+                                            [subtitle]="progress2ChartOptions.subtitle!"
+                                            [tooltip]="progress2ChartOptions.tooltip!"
+                                            [xaxis]="progress2ChartOptions.xaxis!" [yaxis]="progress2ChartOptions.yaxis!"
+                                            [fill]="progress2ChartOptions.fill!"
+                                            [colors]="progress2ChartOptions.colors!"></apx-chart>
+                                    </div>
+                                </div>
+                                <div class="mt-4" style="margin-top: 0 !important; padding: 0 1.5rem 1.5rem;">
+                                    <div id="progress3">
+                                        <apx-chart #progress3 [series]="progress3ChartOptions.series!"
+                                            [chart]="progress3ChartOptions.chart!"
+                                            [plotOptions]="progress3ChartOptions.plotOptions!"
+                                            [stroke]="progress3ChartOptions.stroke!"
+                                            [title]="progress3ChartOptions.title!"
+                                            [subtitle]="progress3ChartOptions.subtitle!"
+                                            [tooltip]="progress3ChartOptions.tooltip!"
+                                            [xaxis]="progress3ChartOptions.xaxis!" [yaxis]="progress3ChartOptions.yaxis!"
+                                            [fill]="progress3ChartOptions.fill!"
+                                            [colors]="progress3ChartOptions.colors!"></apx-chart>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mt-4">
+                        <div class="float-right edit-on-codepen">
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> 

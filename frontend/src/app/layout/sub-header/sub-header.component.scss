@@ -1,0 +1,66 @@
+.sub-header-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* To push left and right content to ends */
+  padding: 0 20px;
+  height: 40px;
+  /* Increased from 35px */
+  background-color: #ffffff;
+  /* Changed to white */
+  border-bottom: 1px solid #d5d5d5;
+  /* Decreased from 2px */
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.sub-header-left-content {
+  display: flex;
+  align-items: center;
+}
+
+.subheader-levarus-logo {
+  height: 15px;
+  /* Reduced from 40px */
+  width: auto;
+  margin-right: 8px;
+  object-fit: contain;
+}
+
+
+
+.sub-header-right-content {
+  display: flex;
+  align-items: center;
+}
+
+.circular-dropdown-button {
+  width: 28px;
+  /* Adjust size of circle as needed */
+  height: 28px;
+  /* Adjust size of circle as needed */
+  border-radius: 50%;
+  /* Makes it circular */
+  border: 1px solid #cccccc;
+  /* Border color from image */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background-color: #ffffff;
+  /* White background */
+}
+
+.circular-dropdown-button .material-symbols-outlined {
+  font-size: 24px;
+  /* Size of the arrow icon */
+  color: #ac8138;
+  /* Gold color for the arrow */
+  font-variation-settings:
+    'FILL' 1,
+    /* Fill the icon as it appears in the image */
+    'wght' 700,
+    /* Bold weight for the arrow */
+    'GRAD' 0,
+    'opsz' 24;
+}

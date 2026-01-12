@@ -1,0 +1,187 @@
+<div class="profile-container">
+  <!-- Header Section -->
+  <div class="profile-header card">
+    <div class="header-content">
+      <div class="profile-image-wrapper">
+        <img [src]="user.avatar" alt="Profile" class="profile-image">
+      </div>
+      <div class="profile-details">
+        <div class="name-row">
+          <h1>{{ user.name }}</h1>
+          <div class="badges">
+            <span class="badge" *ngFor="let tag of user.tags">
+              <span class="material-symbols-outlined badge-icon">verified</span>
+              {{ tag }}
+            </span>
+          </div>
+        </div>
+        <h2 class="role">{{ user.role }}</h2>
+        <p class="description">{{ user.description }}</p>
+        <div class="meta-info">
+          <span class="meta-item"><span class="material-symbols-outlined">group_work</span> Levarus Main Workspace</span>
+          <span class="dot">•</span>
+          <span class="meta-item">24 members</span>
+        </div>
+      </div>
+      <button class="edit-profile-btn">
+        <span class="material-symbols-outlined">edit</span>
+        Edit Profile
+      </button>
+    </div>
+  </div>
+
+  <!-- Stats Row -->
+  <div class="stats-row">
+    <div class="stat-card card" *ngFor="let stat of stats">
+      <div class="stat-icon-wrapper">
+        <span class="material-symbols-outlined">{{ stat.icon }}</span>
+      </div>
+      <div class="stat-info">
+        <span class="stat-label">{{ stat.label | uppercase }}</span>
+        <span class="stat-value">{{ stat.value }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Grid -->
+  <div class="details-grid">
+    
+    <!-- LEFT COLUMN -->
+    <div class="details-col">
+      <!-- Account Info -->
+      <div class="info-section card">
+        <h3 class="section-title">ACCOUNT INFORMATION</h3>
+        <div class="info-list">
+          <div class="info-item">
+            <span class="label">Email:</span>
+            <span class="value">{{ user.email }}</span>
+          </div>
+          <div class="info-item">
+            <span class="label">Phone:</span>
+            <span class="value">{{ user.phone }}</span>
+          </div>
+          <div class="info-item">
+            <span class="label">Department:</span>
+            <span class="value">{{ user.department }}</span>
+          </div>
+          <div class="info-item">
+            <span class="label">Member Since:</span>
+            <span class="value">{{ user.memberSince }}</span>
+          </div>
+          <div class="info-item">
+            <span class="label">Last Login:</span>
+            <span class="value">{{ user.lastLogin }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Roles & Permissions -->
+      <div class="roles-section card">
+        <h3 class="section-title">ROLES & PERMISSIONS</h3>
+        <div class="role-list">
+          <div class="role-item" *ngFor="let role of roles">
+             <div class="role-icon">
+                <span class="material-symbols-outlined">{{role.icon}}</span>
+             </div>
+             <div class="role-details">
+                <span class="role-title">{{role.title}}</span>
+                <span class="role-subtitle">{{role.role}}</span>
+             </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Activity -->
+      <div class="activity-section card">
+        <h3 class="section-title">RECENT ACTIVITY</h3>
+        <div class="activity-list">
+          <div class="activity-item" *ngFor="let act of activities">
+            <div class="activity-icon" [ngClass]="act.color">
+              <span class="material-symbols-outlined">{{act.icon}}</span>
+            </div>
+            <div class="activity-details">
+              <span class="activity-text">{{act.text}}</span>
+              <span class="activity-time">{{act.time}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div class="details-col">
+      <!-- Uploaded Manuals / Recent Integrations -->
+      <div class="integrations-section card">
+        <div class="integration-list">
+          <div class="integration-item" *ngFor="let item of recentIntegrations">
+            <div class="integration-icon-wrapper">
+                <span class="material-symbols-outlined">{{ item.icon }}</span>
+            </div>
+            <div class="integration-details">
+              <span class="int-name">{{ item.name }}</span>
+              <span class="int-meta">{{ item.type }} • {{ item.size }}</span>
+            </div>
+            <div class="integration-status">
+              <span class="status-badge" [ngClass]="item.status.toLowerCase()">{{ item.status | uppercase }}</span>
+              <span class="int-date">{{ item.date }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Workspace Details -->
+      <div class="workspace-section card">
+        <h3 class="section-title">WORKSPACE DETAILS</h3>
+        <div class="workspace-list">
+           <div class="workspace-item">
+              <span class="label">Name:</span>
+              <span class="value">{{workspace.name}}</span>
+           </div>
+           <div class="workspace-item">
+              <span class="label">Description:</span>
+              <span class="value" style="line-height: 1.4;">{{workspace.description}}</span>
+           </div>
+           <div class="workspace-item">
+              <span class="label">Region:</span>
+              <span class="value">{{workspace.region}}</span>
+           </div>
+           <div class="workspace-item">
+              <span class="label">Tier:</span>
+              <span class="value">{{workspace.tier}}</span>
+           </div>
+           <div class="workspace-item">
+              <span class="label">Status:</span>
+              <span class="value" style="color: #2e7d32; font-weight: 600;">{{workspace.compliance}}</span>
+           </div>
+           <div class="workspace-item">
+              <span class="label">Storage:</span>
+              <span class="value">{{workspace.storage}}</span>
+           </div>
+           <div class="workspace-item">
+              <span class="label">Members:</span>
+              <span class="value">{{workspace.members}}</span>
+           </div>
+           <div class="workspace-item">
+              <span class="label">Created:</span>
+              <span class="value">{{workspace.created}}</span>
+           </div>
+        </div>
+
+        <div class="collaborators-preview" style="margin-top: 24px; padding-top: 20px; border-top: 1px solid #f0f0f0;">
+            <h4 style="font-size: 11px; color: #999; margin: 0 0 12px 0; letter-spacing: 0.5px;">KEY COLLABORATORS</h4>
+            <div style="display: flex; gap: 10px;">
+                <div *ngFor="let col of workspace.collaborators" style="display: flex; align-items: center; gap: 8px; background: #f9f9f9; padding: 6px 10px; border-radius: 20px; border: 1px solid #eee;">
+                    <div style="width: 24px; height: 24px; background: #1565c0; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700;">{{col.initial}}</div>
+                    <div style="display: flex; flex-direction: column;">
+                        <span style="font-size: 11px; font-weight: 600; color: #444;">{{col.name}}</span>
+                        <!-- <span style="font-size: 9px; color: #888;">{{col.role}}</span> -->
+                    </div>
+                </div>
+            </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>

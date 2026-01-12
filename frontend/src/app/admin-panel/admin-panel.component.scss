@@ -1,0 +1,324 @@
+.admin-panel-active {
+  background-color: #f8fafb;
+  color: #777;
+}
+
+.body-bg {
+  background: #F3F4FA !important;
+}
+
+h1, h2, h3, h4, h5, h6, strong {
+  font-weight: 600;
+}
+
+.box .apexcharts-xaxistooltip {
+  background: #1B213B;
+  color: #fff;
+}
+
+.content-area {
+  margin: 0 auto;
+  overflow-y: auto;
+  height: 100vh;
+}
+
+.box {
+  background-color: #fff;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.mt-4 {
+  margin-top: 1.5rem !important;
+}
+
+.radialbox {
+  max-height: 333px;
+  margin-bottom: 60px;
+  position: relative;
+  padding-top: 40px;
+}
+
+/* General Statistics Section */
+.top-section-container {
+    display: flex;
+    gap: 25px;
+    margin: 25px 25px 0;
+}
+
+.stats-container {
+    padding: 1px 25px 25px 0;
+    background-color: transparent;
+    margin: 0;
+    flex-basis: 40%;
+    position: relative;
+    overflow: hidden;
+}
+
+.stats-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('/assets/world.svg');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    opacity: 0.5;
+    z-index: -1;
+}
+
+.line-chart-container {
+    flex-grow: 1;
+    margin-top: 0;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.custom-chart-controls {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 15px;
+}
+
+.chart-control-btn {
+    background-color: transparent;
+    border: none;
+    padding: 0 0 10px 0;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.3s;
+    color: #888;
+    position: relative;
+}
+
+.chart-control-btn.active {
+    color: #333;
+}
+
+.chart-control-btn .color-indicator {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    border-radius: 2px;
+    transition: opacity 0.3s;
+}
+
+.chart-control-btn:not(.active) .color-indicator {
+    opacity: 0.3;
+}
+
+.header-container {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.back-button {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    margin-right: 15px;
+    padding: 0;
+    color: #333;
+}
+
+.stats-header {
+    color: #333;
+    font-size: 20px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    max-width: 700px;
+}
+
+.stat-card {
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    transition: transform 0.2s ease-in-out;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-info .stat-title {
+    font-size: 14px;
+    color: #888;
+    margin: 0 0 5px 0;
+    font-weight: 500;
+}
+
+.stat-info .stat-value {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0;
+    color: #333;
+}
+
+.stat-change {
+    font-size: 14px;
+    font-weight: 600;
+    margin-left: 8px;
+}
+
+.stat-change.positive {
+    color: #4CAF50; /* green */
+}
+
+.stat-change.negative {
+    color: #F44336; /* red */
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    background: linear-gradient(45deg, #1976d2, #579ffb); /* Blue gradient */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.apexcharts-legend-series tspan:nth-child(3) {
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.edit-on-codepen {
+  text-align: right;
+  width: 100%;
+  padding: 0 20px 40px;
+  position: relative;
+  top: -30px;
+  cursor: pointer;
+}
+
+.bottom-section-container {
+    margin: 0 25px;
+}
+
+.row {
+    display: flex;
+    gap: 25px;
+}
+
+.col-md-5 {
+    flex: 5;
+}
+
+.col-md-7 {
+    flex: 7;
+}
+
+.alerts-list-container {
+    padding: 25px;
+}
+
+.list-header {
+    color: #333;
+    font-size: 20px;
+    font-weight: 600;
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+}
+
+.alerts-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.alert-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.alert-item:last-child {
+    border-bottom: none;
+}
+
+.alert-icon {
+    margin-right: 15px;
+    color: #555;
+}
+
+.alert-content {
+    flex-grow: 1;
+}
+
+.alert-message {
+    margin: 0;
+    font-size: 14px;
+}
+
+.alert-sub-message {
+    margin: 4px 0 0;
+    font-size: 12px;
+    color: #666;
+}
+
+.alert-timestamp {
+    margin: 0;
+    font-size: 12px;
+    color: #888;
+    white-space: nowrap;
+}
+
+#linechart {
+    height: 100%;
+}
+
+.custom-chart-legend {
+    position: absolute;
+    bottom: 10px;
+    right: 25px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.legend-color-box {
+    width: 12px;
+    height: 12px;
+    margin-right: 8px;
+    border-radius: 2px;
+}
+
+.legend-label {
+    font-size: 12px;
+}
+
+:host ::ng-deep .apexcharts-legend {
+    display: none !important;
+}
+
+#areachart .apexcharts-area {
+    stroke-width: 1px !important;
+}

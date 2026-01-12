@@ -1,0 +1,120 @@
+@import "ag-grid-community/styles/ag-grid.css";
+@import "ag-grid-community/styles/ag-theme-quartz.css";
+
+/* You can add global styles to this file, and also import other style files */
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: Lato, Arial, sans-serif;
+  box-sizing: border-box;
+  letter-spacing: 1.3px;
+}
+
+/* Global Material Symbols styling */
+.material-symbols-outlined {
+  font-variation-settings:
+    'FILL' 0,
+    'wght' 400,
+    'GRAD' 0,
+    'opsz' 24;
+  /* Default optical size, can be overridden per component */
+  vertical-align: middle;
+  /* Helps align icons with text */
+}
+
+/* Chat UI Global Styles */
+:root {
+  --left-msg-bg: #ececec;
+  --right-msg-bg: #ff9800;
+  --border: 2px solid #ddd;
+  /* This was also in :host, might be useful globally or keep it scoped */
+
+  /* Theme Colors */
+  --primary-color: #014D40;
+  /* Deep Teal Green (Base) */
+  --primary-color-dark: #01362D;
+  /* Dark Forest Green */
+  --primary-color-light: #4FA89A;
+  /* Soft Mint Green */
+}
+
+.msg {
+  display: flex;
+  align-items: flex-end;
+  margin-bottom: 10px;
+  /* font-family: Helvetica, sans-serif; */
+  /* Removed to inherit global font */
+  /* letter-spacing: normal; */
+  /* Removed to inherit global letter-spacing */
+}
+
+.msg:last-of-type {
+  margin: 0;
+}
+
+.msg-img {
+  width: 30px;
+  /* Reduced from 50px */
+  height: 30px;
+  /* Reduced from 50px */
+  margin-right: 8px;
+  /* Reduced from 10px */
+  background: #ddd;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  border-radius: 50%;
+}
+
+.msg-bubble {
+  max-width: 450px;
+  padding: 15px;
+  border-radius: 15px;
+  background: var(--left-msg-bg);
+}
+
+.msg-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.msg-info-name {
+  margin-right: 10px;
+  font-weight: bold;
+}
+
+.msg-info-time {
+  font-size: 0.85em;
+}
+
+.left-msg .msg-bubble {
+  border-bottom-left-radius: 0;
+}
+
+.right-msg {
+  flex-direction: row-reverse;
+}
+
+.right-msg .msg-bubble {
+  background: var(--right-msg-bg);
+  color: #fff;
+  border-bottom-right-radius: 0;
+}
+
+.right-msg .msg-img {
+  margin: 0 0 0 8px;
+  /* Reduced from 10px */
+}
+
+.admin-panel-active {
+  background-color: #f8fafb !important;
+}
+
+body {
+  background-color: #ffffff;
+}

@@ -1,0 +1,239 @@
+.screen-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 20px 20px 20px;
+    margin-bottom: 0;
+    margin-top: 10px;
+  }
+  
+  .screen-name {
+    font-size: 16px;
+    margin: 0;
+    color: #D2A960;
+    font-weight: 700;
+  }
+  
+  .container {
+    display: flex;
+    height: 100%;
+    padding: 20px;
+  }
+  
+  .button-container {
+    padding: 0 40px 10px 40px;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+  }
+  
+  .dropdown-container {
+    display: flex;
+    align-items: center;
+  }
+  
+  .node-type-dropdown {
+    padding: 8px 16px;
+    border: 1px solid #ccc;
+    background-color: #f8f9fa;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Lato', sans-serif;
+    letter-spacing: 1.3px;
+    font-size: 14px;
+    min-width: 200px;
+    
+    &:hover {
+        background-color: #e9ecef;
+        border-color: #D2A960;
+    }
+    
+    &:focus {
+        outline: none;
+        border-color: #D2A960;
+        box-shadow: 0 0 0 2px rgba(210, 169, 96, 0.2);
+    }
+  }
+  
+  .action-button {
+    padding: 8px 16px;
+    border: 1px solid #ccc;
+    background-color: #f8f9fa;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    font-family: 'Lato', sans-serif;
+    letter-spacing: 1.3px;
+    
+    &:hover {
+        background-color: #e9ecef;
+    }
+    
+    &:active {
+        background-color: #dee2e6;
+    }
+  }
+  
+  .clear-button {
+    background-color: #fff5f5;
+    border-color: #f56565;
+    color: #c53030;
+    
+    &:hover {
+        background-color: #fed7d7;
+        border-color: #e53e3e;
+    }
+    
+    &:active {
+        background-color: #feb2b2;
+    }
+  }
+  
+  .canvas-container {
+    padding: 0 40px 20px 40px;
+    height: calc(100vh - 180px);
+    overflow: hidden;
+    margin: 0 20px;
+    box-sizing: border-box;
+  }
+  
+  .drawflow-canvas {
+    width: 100%;
+    height: 100%;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: #fafafa;
+    background-image: radial-gradient(circle, #bbb 1px, transparent 1px);
+    background-size: 20px 20px;
+    background-position: 0 0, 10px 10px;
+    overflow: hidden;
+    position: relative;
+  }
+  
+  // Node styling
+  ::ng-deep .drawflow .drawflow-node {
+    background-color: white !important;
+    border: 2px solid #D2A960;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    min-width: 150px;
+    padding: 0 !important;
+    
+    &.selected {
+        border-color: #4CAF50;
+        box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.3);
+    }
+  }
+  
+  // Node content styling
+  ::ng-deep .node-content {
+    padding: 12px;
+    text-align: center;
+  }
+  
+  ::ng-deep .node-title {
+    font-family: 'Lato', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+  }
+  
+  ::ng-deep .node-id {
+    font-family: 'Lato', sans-serif;
+    font-size: 12px;
+    color: #666;
+    letter-spacing: 0.3px;
+  }
+  
+  // Different node type colors
+  ::ng-deep .node-exception {
+    border-color: #f56565 !important;
+    
+    .node-title {
+      color: #c53030;
+    }
+  }
+  
+  ::ng-deep .node-invoke-rest {
+    border-color: #48bb78 !important;
+    
+    .node-title {
+      color: #2f7d32;
+    }
+  }
+  
+  ::ng-deep .node-invoke-socket {
+    border-color: #4299e1 !important;
+    
+    .node-title {
+      color: #2b6cb0;
+    }
+  }
+  
+  ::ng-deep .node-invoke-component {
+    border-color: #9f7aea !important;
+    
+    .node-title {
+      color: #6b46c1;
+    }
+  }
+  
+  ::ng-deep .node-invoke-flow {
+    border-color: #ed8936 !important;
+    
+    .node-title {
+      color: #c05621;
+    }
+  }
+  
+  ::ng-deep .node-invoke-hook {
+    border-color: #38b2ac !important;
+    
+    .node-title {
+      color: #2c7a7b;
+    }
+  }
+  
+  ::ng-deep .node-generate {
+    border-color: #d69e2e !important;
+    
+    .node-title {
+      color: #b7791f;
+    }
+  }
+  
+  ::ng-deep .node-transform {
+    border-color: #805ad5 !important;
+    
+    .node-title {
+      color: #553c9a;
+    }
+  }
+  
+  ::ng-deep .node-parse-message {
+    border-color: #e53e3e !important;
+    
+    .node-title {
+      color: #c53030;
+    }
+  }
+  
+  ::ng-deep .node-validate-schema {
+    border-color: #38a169 !important;
+    
+    .node-title {
+      color: #2f855a;
+    }
+  }
+  
+  ::ng-deep .node-validate-param {
+    border-color: #319795 !important;
+    
+    .node-title {
+      color: #2c7a7b;
+    }
+  }
+  

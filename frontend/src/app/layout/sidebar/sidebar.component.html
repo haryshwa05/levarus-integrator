@@ -1,0 +1,30 @@
+<div class="sidebar-container" [class.expanded]="isExpanded">
+  <ul class="nav-list">
+    <li *ngFor="let link of sidebarLinks; let i = index" 
+        [class.active]="link.isActive && !link.children" 
+        [class.has-dropdown]="link.children && link.children.length > 0"
+        [class.dropdown-open]="openDropdownIndex === i">
+      <a [routerLink]="link.path && !link.children ? link.path : null" 
+         [class.disabled]="!link.path && (!link.children || link.children.length === 0)"
+         (click)="selectLink(link, i, $event)">
+        <span *ngIf="link.iconName" class="material-symbols-outlined link-icon">{{ link.iconName }}</span>
+        <img *ngIf="link.imagePath" [src]="link.imagePath" class="link-icon image-icon" alt="Icon">
+        <span class="link-text" *ngIf="isExpanded">{{ link.text }}</span>
+        <span *ngIf="link.children && link.children.length > 0 && isExpanded" 
+              class="material-symbols-outlined dropdown-arrow">arrow_drop_down</span>
+      </a>
+      <!-- Dropdown sub-items -->
+      <ul *ngIf="link.children && link.children.length > 0 && isExpanded && openDropdownIndex === i" 
+          class="dropdown-menu">
+        <li *ngFor="let childLink of link.children" 
+            [class.active]="childLink.isActive"
+            (click)="selectChildLink(i, childLink, $event)">
+          <a [routerLink]="childLink.path || null" [class.disabled]="!childLink.path">
+            <span *ngIf="childLink.iconName" class="material-symbols-outlined link-icon">{{ childLink.iconName }}</span>
+            <span class="link-text">{{ childLink.text }}</span>
+          </a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>

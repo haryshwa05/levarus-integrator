@@ -1,0 +1,424 @@
+<div class="settings-container">
+  <div class="settings-layout">
+    
+    <!-- Sidebar Navigation -->
+    <div class="settings-sidebar card-panel">
+      <div class="sidebar-header">
+        <h3>Settings</h3>
+      </div>
+      <div 
+        class="nav-item" 
+        *ngFor="let item of menuItems"
+        [class.active]="activeTab === item.id"
+        (click)="setActiveTab(item.id)">
+        <span class="material-symbols-outlined">{{item.icon}}</span>
+        {{item.label}}
+      </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="settings-content">
+      
+      <!-- 1. Profile & Account -->
+      <div *ngIf="activeTab === 'profile'" class="fade-in">
+        <div class="section-header">
+          <h2>Profile & Account</h2>
+          <p>Manage your personal information and session security.</p>
+        </div>
+
+        <div class="card-panel profile-card">
+          <div class="profile-main">
+            <img [src]="userProfile.avatar" class="avatar-lg">
+            <div class="profile-info">
+              <h3>{{userProfile.name}}</h3>
+              <span class="role-badge">{{userProfile.role}}</span>
+              <p class="email-text">{{userProfile.email}}</p>
+            </div>
+            <button class="btn-primary small">Edit Profile</button>
+          </div>
+        </div>
+
+        <div class="form-grid card-panel">
+            <div class="form-group">
+                <label>Timezone</label>
+                <select class="form-input">
+                    <option>{{userProfile.timezone}}</option>
+                </select>
+                <span class="helper-text">Crucial for your ETL job schedules.</span>
+            </div>
+            <div class="form-group">
+                <label>Language</label>
+                <select class="form-input">
+                    <option>{{userProfile.language}}</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="card-panel security-summary">
+            <h3>Session Management</h3>
+            <div class="session-list">
+                <div class="session-item" *ngFor="let session of userProfile.sessions">
+                    <div class="session-icon">
+                        <span class="material-symbols-outlined">{{session.icon}}</span>
+                    </div>
+                    <div class="session-details">
+                        <span class="device-name">{{session.device}}</span>
+                        <span class="session-meta">{{session.location}} • {{session.ip}}</span>
+                    </div>
+                    <span class="last-active" [class.active-now]="session.lastActive === 'Current Session'">
+                        {{session.lastActive}}
+                    </span>
+                </div>
+            </div>
+            <div class="card-footer">
+                <button class="btn-text-danger">Log out of all other devices</button>
+            </div>
+        </div>
+      </div>
+
+      <!-- 2. Workspace & Team -->
+      <div *ngIf="activeTab === 'workspace'" class="fade-in">
+        <div class="section-header">
+            <h2>Workspace & Team</h2>
+            <p>Manage your environment, region, and team access.</p>
+        </div>
+
+        <div class="card-panel workspace-overview">
+            <div class="info-row">
+                <div class="info-group">
+                    <label>Workspace Name</label>
+                    <div class="value-display">{{workspaceSettings.name}}</div>
+                </div>
+                <div class="info-group">
+                    <label>Environment</label>
+                    <span class="env-badge production">{{workspaceSettings.environment}}</span>
+                </div>
+            </div>
+            <div class="info-row">
+                <div class="info-group">
+                    <label>Region</label>
+                    <div class="value-display">{{workspaceSettings.region}}</div>
+                </div>
+                <div class="info-group">
+                    <label>Default Timezone</label>
+                    <div class="value-display">{{workspaceSettings.defaultTimezone}}</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-panel team-section">
+            <div class="panel-header">
+                <h3>Team Members ({{workspaceSettings.team.length}})</h3>
+                <button class="btn-primary small">Invite Member</button>
+            </div>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Role</th>
+                        <th>Last Active</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let member of workspaceSettings.team">
+                        <td>
+                            <div class="user-cell">
+                                <div class="avatar-sm" [style.background-color]="member.color">{{member.avatar}}</div>
+                                <div class="user-text">
+                                    <span class="name">{{member.name}}</span>
+                                    <span class="email">{{member.email}}</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td><span class="role-pill">{{member.role}}</span></td>
+                        <td class="text-muted">{{member.lastActive}}</td>
+                        <td><span class="material-symbols-outlined icon-btn">more_horiz</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+      </div>
+
+      <!-- 3. Security -->
+      <div *ngIf="activeTab === 'security'" class="fade-in">
+         <div class="section-header">
+            <h2>Security & Compliance</h2>
+            <p>Configure authentication measures and compliance controls.</p>
+         </div>
+
+         <div class="status-cards-row">
+             <div class="status-card ok">
+                 <span class="material-symbols-outlined">lock</span>
+                 <div>
+                     <strong>Encryption</strong>
+                     <span>AES-256 Enabled</span>
+                 </div>
+             </div>
+             <div class="status-card ok">
+                 <span class="material-symbols-outlined">verified</span>
+                 <div>
+                     <strong>Compliance</strong>
+                     <span>SOC-2 Ready</span>
+                 </div>
+             </div>
+             <div class="status-card warning">
+                 <span class="material-symbols-outlined">admin_panel_settings</span>
+                 <div>
+                     <strong>SSO</strong>
+                     <span>Not Configured</span>
+                 </div>
+             </div>
+         </div>
+
+         <div class="card-panel">
+             <h3>Password Policy</h3>
+             <div class="toggle-list">
+                 <div class="toggle-item">
+                     <div class="toggle-info">
+                         <strong>Enforce Complexity</strong>
+                         <p>Require special characters, numbers, and mixed case.</p>
+                     </div>
+                     <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+                 </div>
+                 <div class="toggle-item">
+                    <div class="toggle-info">
+                        <strong>90-Day Rotation</strong>
+                        <p>Require password reset every 90 days.</p>
+                    </div>
+                    <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+                </div>
+             </div>
+         </div>
+
+         <div class="card-panel">
+             <h3>IP Allowlist</h3>
+             <div class="chip-list">
+                 <div class="chip" *ngFor="let ip of securitySettings.ipAllowlist">
+                    {{ip.label}} <span class="cidr">{{ip.cidr}}</span>
+                    <span class="material-symbols-outlined close-icon">close</span>
+                 </div>
+                 <div class="chip-add">+ Add IP Range</div>
+             </div>
+         </div>
+      </div>
+
+      <!-- 4. Integrations -->
+      <div *ngIf="activeTab === 'integrations'" class="fade-in">
+          <div class="section-header">
+             <h2>Integrations</h2>
+             <p>Manage external systems, connectors, and API access.</p>
+          </div>
+
+          <div class="card-panel">
+              <div class="panel-header">
+                  <h3>Connected Systems</h3>
+                  <button class="btn-primary small">View All</button>
+              </div>
+              <div class="connector-list">
+                  <div class="connector-item" *ngFor="let conn of connectors">
+                      <div class="connector-icon" [style.color]="conn.color">
+                          <span class="material-symbols-outlined">{{conn.icon}}</span>
+                      </div>
+                      <div class="connector-info">
+                          <h4>{{conn.name}}</h4>
+                          <span class="last-sync">Last sync: {{conn.lastSync}}</span>
+                      </div>
+                      <div class="connector-stats">
+                          <span class="status-dot" [class.healthy]="conn.status === 'Healthy'" [class.degraded]="conn.status === 'Degraded'"></span>
+                          {{conn.status}} • {{conn.uptime}}
+                      </div>
+                      <button class="btn-icon"><span class="material-symbols-outlined">settings</span></button>
+                  </div>
+              </div>
+          </div>
+
+          <div class="card-panel">
+              <div class="panel-header">
+                  <h3>API Keys</h3>
+                  <button class="btn-primary small">Generate New Key</button>
+              </div>
+              <table class="data-table">
+                  <thead>
+                      <tr>
+                          <th>Key Name</th>
+                          <th>Prefix</th>
+                          <th>Scopes</th>
+                          <th>Created</th>
+                          <th>Action</th>
+                      </tr>
+                  </thead>
+                  <tbody>
+                      <tr *ngFor="let key of apiKeys">
+                          <td><strong>{{key.name}}</strong></td>
+                          <td><code>{{key.prefix}}</code></td>
+                          <td>
+                              <div class="scope-tags">
+                                  <span class="scope-tag" *ngFor="let scope of key.scopes">{{scope}}</span>
+                              </div>
+                          </td>
+                          <td>{{key.created}}</td>
+                          <td><span class="material-symbols-outlined icon-btn text-danger">delete</span></td>
+                      </tr>
+                  </tbody>
+              </table>
+          </div>
+      </div>
+
+      <!-- 5. Data & Defaults (Pipelines) -->
+      <div *ngIf="activeTab === 'pipelines'" class="fade-in">
+         <div class="section-header">
+            <h2>Data & Pipeline Defaults</h2>
+            <p>Global configurations for your ETL pipelines.</p>
+         </div>
+         
+         <div class="card-panel">
+             <h3>Global Retry Defaults</h3>
+             <div class="form-grid">
+                 <div class="form-group">
+                     <label>Max Retries</label>
+                     <input type="number" class="form-input" [value]="pipelineDefaults.retryCount">
+                 </div>
+                 <div class="form-group">
+                    <label>Backoff Strategy</label>
+                    <select class="form-input">
+                        <option>Exponential</option>
+                        <option>Linear</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Timeout (seconds)</label>
+                    <input type="number" class="form-input" [value]="pipelineDefaults.timeout">
+                </div>
+             </div>
+         </div>
+
+         <div class="card-panel">
+             <h3>Schema Evolution</h3>
+              <div class="toggle-list">
+                  <div class="toggle-item">
+                      <div class="toggle-info">
+                          <strong>Fail on Mismatch</strong>
+                          <p>Jobs will halt if source schema differs from destination.</p>
+                      </div>
+                      <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+                  </div>
+                  <div class="toggle-item">
+                     <div class="toggle-info">
+                         <strong>Auto-Add Columns</strong>
+                         <p>New columns will be appended to the destination table.</p>
+                     </div>
+                     <label class="switch"><input type="checkbox"><span class="slider"></span></label>
+                 </div>
+              </div>
+         </div>
+      </div>
+
+       <!-- 6. Notifications -->
+       <div *ngIf="activeTab === 'notifications'" class="fade-in">
+          <div class="section-header">
+             <h2>Notifications</h2>
+             <p>Manage alert channels and triggers.</p>
+          </div>
+          <div class="card-panel">
+              <div class="toggle-list">
+                  <div class="toggle-item" *ngFor="let notif of notificationSettings">
+                      <div class="toggle-info">
+                          <strong>{{notif.channel}}</strong>
+                          <p>Frequency: {{notif.frequency}}</p>
+                      </div>
+                      <label class="switch"><input type="checkbox" [checked]="notif.enabled"><span class="slider"></span></label>
+                  </div>
+              </div>
+          </div>
+       </div>
+
+       <!-- 7. Usage -->
+       <div *ngIf="activeTab === 'usage'" class="fade-in">
+          <div class="section-header">
+             <h2>Usage & Billing</h2>
+             <p>Monitor your quotas and billing plan.</p>
+          </div>
+          
+          <div class="usage-grid">
+              <div class="usage-card card-panel">
+                  <h4>Jobs Executed</h4>
+                  <div class="usage-val">
+                      <span class="big-num">{{usageStats.jobsMonth | number}}</span>
+                      <span class="limit">/ {{usageStats.jobsQuota | number}}</span>
+                  </div>
+                  <div class="progress-bar">
+                      <div class="fill" style="width: 25%"></div>
+                  </div>
+              </div>
+              <div class="usage-card card-panel">
+                  <h4>Storage</h4>
+                  <div class="usage-val">
+                      <span class="big-num">{{usageStats.storageUsed}}</span>
+                      <span class="limit">/ {{usageStats.storageLimit}}</span>
+                  </div>
+                  <div class="progress-bar">
+                      <div class="fill warning" style="width: 42%"></div>
+                  </div>
+              </div>
+          </div>
+          <div class="alert-box info">
+              <span class="material-symbols-outlined">info</span>
+              <span>Your quota resets in <strong>{{usageStats.planReset}}</strong>. Plan: Enterprise Plus.</span>
+          </div>
+       </div>
+
+       <!-- 8. Audit logs -->
+       <div *ngIf="activeTab === 'audit'" class="fade-in">
+           <div class="section-header">
+               <h2>Audit Logs</h2>
+               <p>Immutable record of system activities.</p>
+           </div>
+           
+           <div class="card-panel">
+              <div class="filter-bar" style="display: flex; gap: 12px; margin-bottom: 16px;">
+                  <input type="text" placeholder="Filter by user or resource..." class="form-input search-sm" style="flex-grow: 1;">
+                  <button class="btn-primary small"><span class="material-symbols-outlined" style="font-size: 16px; vertical-align: middle; margin-right: 4px;">download</span> Export CSV</button>
+              </div>
+              <table class="data-table">
+                  <thead>
+                      <tr>
+                          <th>Timestamp</th>
+                          <th>User</th>
+                          <th>Action</th>
+                          <th>Resource</th>
+                      </tr>
+                  </thead>
+                  <tbody>
+                      <tr *ngFor="let log of auditLogs">
+                          <td class="text-mono">{{log.timestamp}}</td>
+                          <td>{{log.user}}</td>
+                          <td>{{log.action}}</td>
+                          <td><span class="code-pill">{{log.resource}}</span></td>
+                      </tr>
+                  </tbody>
+              </table>
+           </div>
+       </div>
+
+       <!-- 9. Advanced -->
+       <div *ngIf="activeTab === 'advanced'" class="fade-in">
+           <div class="section-header">
+               <h2>Advanced Settings</h2>
+               <p>Developer tools and feature flags.</p>
+           </div>
+           <div class="card-panel">
+               <h3>System Diagnostics</h3>
+               <button class="btn-outline"><span class="material-symbols-outlined">health_metrics</span> Run System Health Check</button>
+               <br><br>
+               <div class="code-block">
+                   Version: v2.4.1-rc3<br>
+                   Node: worker-Cluster-A<br>
+                   Latency: 24ms
+               </div>
+           </div>
+       </div>
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,30 @@
+<ng-container *ngIf="showLayout$ | async; else noLayout">
+  <!-- This block is for when layout IS shown -->
+<app-topnavbar></app-topnavbar>
+<app-sub-header></app-sub-header>
+<div class="app-body-container">
+  <app-sidebar></app-sidebar>
+  <div class="main-content-area" [class.collapsed]="!isSidebarCurrentlyExpanded">
+      <router-outlet></router-outlet> <!-- Outlet for pages within the layout -->
+    </div>
+  </div>
+</ng-container>
+
+<ng-template #noLayout>
+  <!-- This block is for when layout is NOT shown (e.g., login page) -->
+  <router-outlet></router-outlet> <!-- Outlet for pages like login -->
+</ng-template>
+
+<!-- Updated Snackbar HTML -->
+<div class="uisnackbars" 
+     [class.snackbar-visible-state]="isSnackbarCurrentlyVisible"
+     [class.snackbar-hiding-state]="isSnackbarCurrentlyHiding">
+  <input type="radio" class="snackclose" id="snackbarRadioClose" name="snackbarCloseRadio" (change)="onSnackbarDismissByUser()" #snackbarRadio/>
+  <label id="snackbar___label" class="snacklable" for="snackbarRadioClose"></label>
+  <div class="snackbar">
+     <p *ngIf="currentSnackbarMessage" style="font-family: arial;">
+      <strong *ngIf="currentSnackbarMessage.type !== 'notice'">{{ currentSnackbarMessage.type | titlecase }}:</strong>
+      {{ currentSnackbarMessage.text }}
+    </p>
+  </div>
+</div>

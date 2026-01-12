@@ -1,0 +1,89 @@
+<div class="page-layout-container">
+  <div class="left-section">
+    <img src="assets/levarus_gold.png" alt="Company Logo" class="company-logo">
+    <div class="left-section-text-content">
+      <p class="tagline-text">Build, Configure, Connect <br>API Field Management Made Simple.</p>
+      <p class="secondary-tagline">Get Integrator today !</p>
+    </div>
+    <img src="assets/mockup.png" alt="Chair illustration" class="chair-image">
+  </div>
+  <div class="right-section">
+    <img src="assets/integrator_logo.png" alt="Integrator Logo" class="integrator-logo">
+    <div class="container" [class.log-in]="isSignUpModeActive" [class.active]="isFormSubmittedSuccessfully">
+      <div class="box"></div>
+      <div class="container-forms">
+        <div class="container-info">
+          <div class="info-item">
+            <div class="table">
+              <div class="table-cell">
+                <p>Have an account?</p>
+                <div class="btn" (click)="switchToLogin()">Log in</div>
+              </div>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="table">
+              <div class="table-cell">
+                <p>Don't have an account?</p>
+                <div class="btn" (click)="switchToSignUp()">Sign up</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="container-form">
+          <!-- Log In Form -->
+          <div class="form-item log-in">
+            <div class="table">
+              <div class="table-cell">
+                <h2>Login</h2>
+                <input type="text" name="LoginUsername" placeholder="Username" [(ngModel)]="loginUsername" required />
+                <input type="password" name="LoginPassword" placeholder="Password" [(ngModel)]="loginPassword" required />
+                <div class="default-credentials-btn" (click)="fillDefaultCredentials()">Use Default Credentials (Levarus/Levarus)</div>
+                <div *ngIf="errorMessage" class="error-message">
+                  {{ errorMessage }}
+                </div>
+                <div class="btn" (click)="submitLoginForm()" [class.disabled]="isLoading">{{ isLoading ? 'Logging in...' : 'Log in' }}</div>
+              </div>
+            </div>
+          </div>
+          <!-- Sign Up Form -->
+          <div class="form-item sign-up">
+            <div class="table">
+              <div class="table-cell">
+                <h2>Sign up</h2>
+                <input type="text" name="SignUpUsername" placeholder="Username" [(ngModel)]="signUpUsername" required />
+                <div class="password-field-container">
+                  <input [type]="signUpPasswordVisible ? 'text' : 'password'" name="SignUpPassword" placeholder="Password" [(ngModel)]="signUpPassword" required />
+                  <span class="material-symbols-outlined eye-icon" (click)="toggleSignUpPasswordVisibility()">
+                    {{ signUpPasswordVisible ? 'visibility_off' : 'visibility' }}
+                  </span>
+                </div>
+                <div class="password-field-container">
+                  <input [type]="signUpRetypePasswordVisible ? 'text' : 'password'" name="SignUpRetypePassword" placeholder="Re-type Password" [(ngModel)]="signUpRetypePassword" required />
+                  <span class="material-symbols-outlined eye-icon" (click)="toggleSignUpRetypePasswordVisibility()">
+                    {{ signUpRetypePasswordVisible ? 'visibility_off' : 'visibility' }}
+                  </span>
+                </div>
+                <div *ngIf="signUpErrorMessage" class="error-message">
+                  {{ signUpErrorMessage }}
+                </div>
+                <div *ngIf="signUpSuccessMessage" class="success-message">
+                  {{ signUpSuccessMessage }}
+                </div>
+                <div class="btn" (click)="submitSignUpForm()" [class.disabled]="isSigningUp">{{ isSigningUp ? 'Signing up...' : 'Sign up' }}</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- New Success Indicator -->
+          <div class="success-indicator">
+            <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+              <circle class="checkmark__circle" cx="26" cy="26" r="25" fill="none"/>
+              <path class="checkmark__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

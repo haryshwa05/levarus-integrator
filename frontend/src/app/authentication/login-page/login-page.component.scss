@@ -1,0 +1,506 @@
+body,
+html {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+// SCSS Variables - defined early to be globally available within this file
+$width: 600px; // Original form width
+$height: 320px; // Original form height
+$padding: 10px 15px; // Original padding var
+$page-min-width: 1200px; // Min width for scrollable page content
+
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+:host::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  min-width: $page-min-width;
+  height: 100%;
+  background-image: url('/assets/log-back.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.09;
+  z-index: -1;
+}
+
+.page-layout-container {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  min-width: $page-min-width;
+  height: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+.left-section {
+  flex: 1;
+  box-sizing: border-box;
+  background-color: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(3.5px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 20px;
+  height: 100%;
+  position: relative;
+}
+
+.left-section-text-content {
+  width: auto;
+  text-align: center;
+  margin-bottom: -10px;
+  margin-top: 90px;
+}
+
+.company-logo {
+  position: absolute;
+  top: 0px;
+  left: 20px;
+  height: 100px;
+  width: auto;
+}
+
+.tagline-text {
+  font-size: 25px;
+  font-weight: bold;
+  color: #003865;
+  line-height: 1.2;
+  margin-top: 10px;
+}
+
+.secondary-tagline {
+  font-size: 18px;
+  font-weight: bold;
+  color: #003865;
+  margin-top: 10px;
+}
+
+.chair-image {
+  display: block;
+  max-width: 350;
+  max-height: 350px;
+  margin-top: 20px;
+}
+
+.right-section {
+  flex: 1;
+  min-width: 640px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow: auto;
+  position: relative; /* Added to make it the containing block for absolute positioning */
+}
+
+.integrator-logo {
+  position: absolute;
+  top: 30px;
+  left: 20px;
+  height: 50px;
+  width: auto;
+}
+
+.table {
+  display: table;
+  width: 100%;
+  height: 100%;
+}
+
+.table-cell {
+  display: table-cell;
+  vertical-align: middle;
+  transition: all 0.5s;
+}
+
+.container {
+  position: relative;
+  width: $width;
+  margin: 0;
+  height: $height;
+  background-color:
+    #0d9dda;
+  transition: all 0.5s;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+
+  .box {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+
+    &:before,
+    &:after {
+      content: " ";
+      position: absolute;
+      left: 152px;
+      top: 50px;
+      background-color: #6cb4dc;
+      transform: rotateX(52deg) rotateY(15deg) rotateZ(-38deg);
+      width: 300px;
+      height: 285px;
+      transition: all 0.5s;
+    }
+
+    &:after {
+      background-color: #b8dbf0;
+      top: -10px;
+      left: 80px;
+      width: 320px;
+      height: 180px;
+    }
+  }
+
+  .container-forms {
+    position: relative;
+  }
+
+  .btn {
+    cursor: pointer;
+    text-align: center;
+    margin: 0 auto;
+    width: 120px;
+    white-space: nowrap;
+    color: #fff;
+    background-color: #1976d2;
+    opacity: 1;
+    padding: $padding;
+    transition: all 0.5s;
+
+    &:hover {
+      opacity: 0.7;
+    }
+  }
+
+  input {
+    padding: $padding;
+    margin: 0 auto 15px;
+    display: block;
+    width: calc(#{$width}/2 - 80px);
+    transition: all 0.3s;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-family: inherit;
+    letter-spacing: inherit;
+    box-sizing: border-box;
+  }
+
+  .password-field-container {
+    position: relative;
+    width: calc(#{$width}/2 - 80px);
+    margin: 0 auto 15px;
+    box-sizing: border-box;
+
+    input {
+      width: 100%;
+      padding: $padding;
+      padding-right: 40px;
+      margin-bottom: 0;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-family: inherit;
+      letter-spacing: inherit;
+      box-sizing: border-box;
+    }
+
+    .eye-icon {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      color: #757575;
+      user-select: none;
+    }
+  }
+
+  .container-info {
+    text-align: left;
+    font-size: 0;
+
+    .info-item {
+      text-align: center;
+      font-size: 16px;
+      width: calc(#{$width}/2);
+      height: $height;
+      display: inline-block;
+      vertical-align: top;
+      color: #fff;
+      opacity: 1;
+      transition: all 0.3s;
+
+      p {
+        font-size: 20px;
+        margin: 20px;
+      }
+
+      .btn {
+        background-color: transparent;
+        border: 1px solid #fff;
+      }
+
+      .table-cell {
+        padding-right: 35px;
+      }
+
+      &:nth-child(2) {
+        .table-cell {
+          padding-left: 35px;
+          padding-right: 0;
+        }
+      }
+    }
+  }
+
+  .container-form {
+    overflow: hidden;
+    position: absolute;
+    left: 30px;
+    top: -30px;
+    width: 305px;
+    height: calc(#{$height} + 60px);
+    background-color: #fff;
+    box-shadow: 0 0 15px 0 rgba(0, 0, 0, 0.2);
+    transition: all 0.5s;
+
+    &:before {
+      content: "✔";
+      position: absolute;
+      left: 160px;
+      top: -50px;
+      color: #5356ad;
+      font-size: 130px;
+      opacity: 0;
+      transition: all 0.5s;
+    }
+
+    .btn {
+      position: relative;
+      box-shadow: 0 0 10px 1px #1976d2;
+      margin-top: 30px;
+    }
+  }
+
+  .form-item {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 1;
+    transition: all 0.5s;
+
+    .table-cell {
+      h2 {
+        text-align: left;
+        font-size: 18px;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 25px;
+        padding-left: 27.5px;
+      }
+    }
+
+    &.sign-up {
+      position: absolute;
+      left: -100%;
+      opacity: 0;
+    }
+  }
+
+  &.log-in {
+    .box {
+      &:before {
+        position: absolute;
+        left: 180px;
+        top: 62px;
+        height: 265px;
+      }
+
+      &:after {
+        top: 22px;
+        left: 192px;
+        width: 324px;
+        height: 220px;
+      }
+    }
+
+    .container-form {
+      left: 265px;
+
+      .form-item {
+        &.sign-up {
+          left: 0;
+          opacity: 1;
+        }
+
+        &.log-in {
+          left: -100%;
+          opacity: 0;
+        }
+      }
+    }
+  }
+
+  .success-indicator {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    height: 100%;
+  }
+
+  &.active {
+    width: 260px;
+    height: 140px;
+    margin-top: -70px;
+
+    .container-form {
+      left: 30px;
+      width: 200px;
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      &:before {
+        content: "";
+        opacity: 0;
+      }
+
+      .success-indicator {
+        display: flex;
+      }
+    }
+
+    .container-info .info-item,
+    .container-form .form-item input,
+    .container-form .form-item .btn,
+    .container-form .form-item h2 {
+      display: none;
+      opacity: 0;
+      padding: 0px;
+      margin: 0 auto;
+      height: 0;
+    }
+
+    .form-item {
+      display: none;
+    }
+  }
+
+  .error-message {
+    color: red;
+    font-size: 14px;
+    margin-bottom: 15px;
+    text-align: center;
+  }
+
+  .success-message {
+    color: green;
+    font-size: 14px;
+    margin-bottom: 15px;
+    text-align: center;
+  }
+
+  .btn.disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .default-credentials-btn {
+    cursor: pointer;
+    text-align: center;
+    margin: 10px auto 15px;
+    padding: 8px 12px;
+    color: #1976d2;
+    background-color: transparent;
+    border: 1px solid #1976d2;
+    border-radius: 4px;
+    font-size: 12px;
+    transition: all 0.3s;
+    width: calc(#{$width}/2 - 80px);
+
+    &:hover {
+      background-color: #1976d2;
+      color: #fff;
+    }
+  }
+}
+
+// Styles for the animated SVG checkmark
+.checkmark__circle {
+  stroke-dasharray: 166;
+  stroke-dashoffset: 166;
+  stroke-width: 2;
+  stroke-miterlimit: 10;
+  stroke: green;
+  fill: none;
+  animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+}
+
+.checkmark {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: block;
+  stroke-width: 2;
+  stroke: green;
+  stroke-miterlimit: 10;
+  margin: 10% auto; // This will center it within .success-indicator
+  box-shadow: inset 0px 0px 0px #fff; // Changed from #7ac142 to #fff for initial state as per animation
+  animation: fill .4s ease-in-out .4s forwards, scale .3s ease-in-out .9s both;
+}
+
+.checkmark__check {
+  transform-origin: 50% 50%;
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.8s forwards;
+}
+
+@keyframes stroke {
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes scale {
+
+  0%,
+  100% {
+    transform: none;
+  }
+
+  50% {
+    transform: scale3d(1.1, 1.1, 1);
+  }
+}
+
+@keyframes fill {
+  100% {
+    box-shadow: inset 0px 0px 0px 30px #fff; // Final fill color
+  }
+}

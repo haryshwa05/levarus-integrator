@@ -1,0 +1,28 @@
+<div class="screen-header">
+    <h1 class="screen-name">Initialize Flow</h1>
+</div>
+
+<div class="button-container">
+    <div class="dropdown-container">
+        <select (change)="onNodeTypeSelect($event)" class="node-type-dropdown">
+            <option value="">Select Component</option>
+            <option value="Exception">Exception</option>
+            <option value="Invoke Rest">Invoke Rest</option>
+            <option value="Invoke Socket">Invoke Socket</option>
+            <option value="Invoke Component">Invoke Component</option>
+            <option value="Invoke Flow">Invoke Flow</option>
+            <option value="Invoke Hook">Invoke Hook</option>
+            <option value="Generate">Generate</option>
+            <option value="Transform">Transform</option>
+            <option value="Parse Message">Parse Message</option>
+            <option value="Validate Schema">Validate Schema</option>
+            <option value="Validate Param">Validate Param</option>
+        </select>
+    </div>
+    <button (click)="clearAll()" class="action-button clear-button">Clear All</button>
+</div>
+
+
+<div class="canvas-container">
+    <div #drawflow id="drawflow" class="drawflow-canvas"></div>
+</div>

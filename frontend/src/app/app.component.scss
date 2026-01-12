@@ -1,0 +1,181 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  /* Ensure app-root takes full viewport height */
+  overflow: hidden;
+  /* Prevent app-root itself from scrolling */
+}
+
+app-topnavbar,
+app-sub-header {
+  flex-shrink: 0;
+  /* Prevent topnav and subheader from shrinking */
+}
+
+.app-body-container {
+  display: flex;
+  flex-grow: 1;
+  /* Takes remaining vertical space after topnav & subheader */
+  min-height: 0;
+  /* Necessary for flex children */
+  overflow: hidden;
+  /* Prevent app-body from creating its own scrollbars if sidebar/main-content overflow their flex container */
+}
+
+.main-content-area {
+  padding: 0;
+  /* Padding will be handled by inner components */
+  transition: margin-left 0.3s ease, width 0.3s ease;
+  margin-left: 250px;
+  /* Default expanded sidebar width */
+  width: calc(100% - 250px);
+  box-sizing: border-box;
+  display: flex;
+  /* Use flex for internal layout of routed component */
+  flex-direction: column;
+  /* Stack content vertically within */
+  flex-grow: 1;
+  /* Take available horizontal and vertical space */
+  min-height: 0;
+  overflow-y: auto;
+  /* Enable global scrolling for content pages */
+  /* overflow-y: auto; */
+  /* Make this area scrollable - REMOVED to allow child component to handle its own scroll */
+  /* overflow-x: hidden; */
+  /* Optional: if you want to prevent horizontal scroll in main content */
+}
+
+.main-content-area.collapsed {
+  margin-left: 60px;
+  /* Collapsed sidebar width */
+  width: calc(100% - 60px);
+}
+
+/* New Snackbar CSS - Revised */
+.uisnackbars {
+  display: block;
+  position: fixed;
+  bottom: 0px;
+  left: 50%;
+  /* Center the container */
+  transform: translateX(-50%);
+  /* Center the container */
+  padding: 0px;
+  /* width: 90%; Removed, width will be determined by content */
+  z-index: 9999;
+  /* Initially hidden and not affecting layout, made visible by .snackbar-visible-state */
+  visibility: hidden;
+  opacity: 0;
+}
+
+.uisnackbars.snackbar-visible-state {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Class to trigger show animation */
+.uisnackbars.snackbar-visible-state .snackbar,
+.uisnackbars.snackbar-visible-state #snackbar___label {
+  animation-name: snackbar-show-revised;
+  animation-duration: 0.4s;
+  /* Matched to hide duration */
+  animation-timing-function: ease-out;
+  animation-fill-mode: forwards;
+  /* animation-delay: 0s; No delay, show immediately when visible state is set */
+}
+
+/* Class to trigger hide animation */
+.uisnackbars.snackbar-hiding-state .snackbar,
+.uisnackbars.snackbar-hiding-state #snackbar___label,
+.uisnackbars .snackclose:checked~.snackbar,
+.uisnackbars .snackclose:checked~#snackbar___label {
+  animation-name: snackbar-hide-revised;
+  animation-duration: 0.4s;
+  animation-timing-function: ease-in;
+  animation-fill-mode: forwards;
+  /* animation-delay:0s; */
+}
+
+.uisnackbars .snackbar {
+  text-align: center;
+  display: inline-block;
+  /* Allows width to fit content */
+  background: #ffffff;
+  /* White background */
+  color: #333333;
+  /* Dark text */
+  padding: 8px 20px;
+  /* Reduced padding for height */
+  min-height: auto;
+  /* Let padding define height */
+  position: relative;
+  /* left:0px; Not needed if parent is centered and this is inline-block */
+  bottom: -70px;
+  /* Initial position for animation - same as hide target */
+  z-index: 9;
+  border-radius: 5px;
+  /* Slightly more pronounced border radius */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  /* Subtle shadow for white snackbar */
+  width: fit-content;
+  /* Ensure width fits content */
+  max-width: 90vw;
+  /* Prevent very long messages from taking full screen width */
+}
+
+.uisnackbars .snackclose,
+.uisnackbars #snackbar___label {
+  bottom: -70px;
+  /* Initial position for animation */
+  position: absolute;
+  border: 0;
+}
+
+.uisnackbars .snackclose {
+  display: none;
+  z-index: 10;
+}
+
+.uisnackbars #snackbar___label {
+  z-index: 11;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+}
+
+/* Revised Keyframes */
+@keyframes snackbar-show-revised {
+  0% {
+    bottom: -70px;
+    opacity: 0.3;
+    transform: scale(0.95);
+  }
+
+  100% {
+    bottom: 20px;
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  /* Adjusted bottom position */
+}
+
+@keyframes snackbar-hide-revised {
+  0% {
+    bottom: 20px;
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  100% {
+    bottom: -70px;
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  /* Ensures it goes down */
+}

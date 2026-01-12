@@ -1,0 +1,242 @@
+
+<!-- Landing Page (Connected Databases) -->
+<div *ngIf="showLandingPage" class="landing-container fade-in">
+  <div class="content-wrapper">
+    <div class="landing-header">
+       <div class="header-left">
+         <h1>Connected Databases</h1>
+         <p>Manage your active database connections and integrations.</p>
+       </div>
+       <button class="create-btn" (click)="openWizard()">
+         <span class="material-symbols-outlined">add</span>
+         Connect New
+       </button>
+    </div>
+
+    <div class="connected-db-grid">
+       <div *ngFor="let item of listItems" class="connected-card">
+          <div class="card-top">
+             <div class="icon-section">
+               <img [src]="item.icon" class="db-icon-medium" alt="icon">
+               <div class="version-tag">{{ item.metrics.version }}</div>
+             </div>
+             <div class="status-badge" [ngClass]="item.status.toLowerCase()">
+                <span class="dot"></span> {{ item.status }}
+             </div>
+          </div>
+          
+          <div class="card-main">
+             <h3>{{ item.name }}</h3>
+             <p class="host-text">{{ item.host }}</p>
+             
+             <!-- Rich Metrics Grid -->
+             <div class="metrics-grid">
+               <div class="metric-item" title="Total Tables">
+                  <span class="material-symbols-outlined">table_chart</span>
+                  <span>{{ item.metrics.tables }}</span>
+               </div>
+               <div class="metric-item" title="Database Size">
+                  <span class="material-symbols-outlined">database</span>
+                  <span>{{ item.metrics.size }}</span>
+               </div>
+               <div class="metric-item" title="Latency" [class.glitch-latency]="item.metrics.latency > 30">
+                  <span class="material-symbols-outlined" [style.color]="item.metrics.latency < 20 ? '#10b981' : (item.metrics.latency < 40 ? '#f59e0b' : '#ef4444')">speed</span>
+                  <span>{{ item.metrics.latency }}ms</span>
+               </div>
+               <div class="metric-item" title="Uptime">
+                  <span class="material-symbols-outlined" style="color: #10b981;">check_circle</span>
+                  <span>{{ item.metrics.uptime }}</span>
+               </div>
+             </div>
+          </div>
+          
+          <div class="card-footer">
+             <span class="sync-text">Synced: {{ item.lastSynced }}</span>
+             <button class="delete-btn" (click)="deleteConnection(item, $event)" title="Delete connection">
+               <span class="material-symbols-outlined">delete</span>
+             </button>
+          </div>
+       </div>
+    </div>
+  </div>
+</div>
+
+<!-- Wizard Page -->
+<div *ngIf="showWizard" class="wizard-container">
+  
+  <!-- Left Side: Information & Progress -->
+  <div class="wizard-sidebar">
+    <div class="sidebar-content">
+      <div class="logo-circle">
+        <span class="material-symbols-outlined db-logo-icon">database</span>
+      </div>
+      
+      <h1 class="wizard-title">Database Integration</h1>
+
+      <p class="wizard-subtitle" *ngIf="currentStep === 1">Connect your database seamlessly and securely. Choose your database type and configure the connection details.</p>
+      <p class="wizard-subtitle" *ngIf="currentStep === 2">Enter your credentials to establish a secure connection with your selected database.</p>
+      <p class="wizard-subtitle" *ngIf="currentStep === 3">Your database connection has been successfully established. You can now proceed.</p>
+
+      <div class="progress-section">
+        <div class="progress-step" [class.active]="currentStep >= 1">
+           <div class="step-indicator">
+              <span class="step-number">1</span>
+              <span class="step-line" [class.filled]="currentStep > 1"></span>
+           </div>
+           <span class="step-label">Select Database</span>
+        </div>
+        <div class="progress-step" [class.active]="currentStep >= 2">
+           <div class="step-indicator">
+              <span class="step-number">2</span>
+              <span class="step-line" [class.filled]="currentStep > 2"></span>
+           </div>
+           <span class="step-label">Configuration</span>
+        </div>
+        <div class="progress-step" [class.active]="currentStep >= 3">
+           <div class="step-indicator">
+              <span class="step-number">3</span>
+           </div>
+           <span class="step-label">Success</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Side: Interactions -->
+  <div class="wizard-main">
+    <div class="wizard-content fade-in">
+      
+      <!-- Step 1: Select Database -->
+      <div *ngIf="currentStep === 1" class="step-content">
+        <h2 class="step-title">All Databases</h2>
+        <div class="db-grid-all">
+          <div *ngFor="let db of allDatabases" 
+               class="db-card" 
+               [class.selected]="selectedDatabase?.id === db.id"
+               (click)="selectDatabase(db)">
+            <div class="db-card-header">
+               <img [src]="db.icon" class="db-icon-img" alt="{{db.name}} icon">
+               <div class="db-info">
+                  <h4>{{ db.name }}</h4>
+               </div>
+            </div>
+            <p class="db-desc">{{ db.description }}</p>
+            
+            <div class="select-link" [class.visible]="selectedDatabase?.id === db.id" (click)="selectDatabase(db); goToStep2(); $event.stopPropagation()">
+              Select Database <span class="material-symbols-outlined">arrow_forward</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: Configure Connection -->
+      <div *ngIf="currentStep === 2" class="step-content centered-content">
+        <div class="form-card">
+          <h2>Configure Connection</h2>
+          <p class="form-subtitle">Enter your {{ selectedDatabase?.name }} database credentials securely</p>
+
+          <div class="form-grid">
+            <div class="form-group">
+               <label>Host</label>
+               <input type="text" [(ngModel)]="connection.host">
+            </div>
+            <div class="form-group">
+               <label>Port</label>
+               <input type="text" [(ngModel)]="connection.port">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Database Name</label>
+            <input type="text" [(ngModel)]="connection.databaseName" placeholder="mydb">
+          </div>
+
+          <div class="form-group">
+            <label>Username</label>
+            <input type="text" [(ngModel)]="connection.username" placeholder="root">
+          </div>
+
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" [(ngModel)]="connection.password" placeholder="••••••••">
+          </div>
+
+          <div class="info-alert">
+             <span class="bulb-icon">💡</span>
+             <p>Your connection details are encrypted and stored securely. We never share your credentials with third parties.</p>
+          </div>
+
+          <div class="form-actions">
+             <button class="btn-back" (click)="goBack()">Back</button>
+             <button class="btn-connect" (click)="goToStep3()">Connect Database</button>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Step 3: Success -->
+      <div *ngIf="currentStep === 3" class="step-content centered-content">
+        <div class="success-card">
+           
+           <div class="checkmark-wrapper">
+             <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+               <circle class="checkmark__circle" cx="26" cy="26" r="25" fill="none"/>
+               <path class="checkmark__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+             </svg>
+           </div>
+
+           <h2>Connection Successful!</h2>
+           <p class="success-subtitle">Your {{ selectedDatabase?.name }} database has been connected successfully.</p>
+
+           <div class="connection-summary">
+              <div class="summary-header">
+                 <img [src]="selectedDatabase?.icon" class="db-icon-small-img" alt="icon">
+                 <div>
+                    <h4>{{ selectedDatabase?.name }}</h4>
+                    <span class="label">Connection details</span>
+                 </div>
+              </div>
+
+              <div class="summary-grid">
+                 <div class="summary-item">
+                    <label>HOST</label>
+                    <div>{{ connection.host }}</div>
+                 </div>
+                 <div class="summary-item">
+                    <label>PORT</label>
+                    <div>{{ connection.port }}</div>
+                 </div>
+                 <div class="summary-item">
+                    <label>DATABASE</label>
+                    <div>{{ connection.databaseName }}</div>
+                 </div>
+                 <div class="summary-item">
+                    <label>USERNAME</label>
+                    <div>{{ connection.username }}</div>
+                 </div>
+                 <div class="summary-item full-width">
+                    <label>PASSWORD</label>
+                    <div>••••••••</div>
+                 </div>
+              </div>
+           </div>
+
+           <div class="next-steps">
+              <h4>🚀 Next Steps</h4>
+              <ol>
+                 <li>Your business is ready to use in your application</li>
+                 <li>Use the connection credentials to query your database</li>
+                 <li>Monitor your connection health from the dashboard</li>
+              </ol>
+           </div>
+
+           <div class="success-actions">
+              <button class="btn-outline" (click)="connectAnother()">Connect Another Database</button>
+              <button class="btn-connect" (click)="closeWizard()">Go to Dashboard →</button>
+           </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

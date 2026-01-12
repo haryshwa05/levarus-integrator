@@ -1,0 +1,28 @@
+<div class="nav">
+  <div class="nav-left-section">
+    <div (click)="toggleSidebar()" id="nav-icon1" [class.open]="isSidebarExpanded">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <span class="integrator-text">Integrator</span>
+  </div>
+
+  <div class="nav-right-section">
+    <!-- <span class="material-symbols-outlined support-icon">support_agent</span> -->
+
+    <span class="material-symbols-outlined bell-icon">notifications</span>
+    <div class="profile-separator"></div>
+
+    <div class="profile-menu-container" (click)="toggleDropdown()" #profileMenuContainer>
+      <img src="assets/profile.jfif" alt="Profile" class="profile-icon">
+      <span class="material-symbols-outlined profile-dropdown-arrow">arrow_drop_down</span>
+      <div class="profile-dropdown-menu" *ngIf="isDropdownOpen">
+        <a (click)="navigateTo('profile')" class="dropdown-item">Profile</a>
+        <a (click)="navigateTo('settings')" class="dropdown-item">Settings</a>
+        <a (click)="logout()" class="dropdown-item">Logout</a>
+      </div>
+    </div>
+  </div>
+</div>

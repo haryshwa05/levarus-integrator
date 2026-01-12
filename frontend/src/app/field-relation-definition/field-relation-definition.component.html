@@ -1,0 +1,180 @@
+<div class="screen-header">
+  <h1 class="screen-name">Relation Definition</h1>
+</div>
+
+<div class="container">
+  <!-- Top Controls -->
+  <div class="dropdown-row">
+    <div class="dropdown-field">
+      <label>Internal Source:</label>
+      <select [(ngModel)]="selectedInternalSource" [disabled]="loadingInternalSources" (change)="onInternalSourceChange()">
+        <option value="">Select Internal Source</option>
+        <option *ngFor="let source of internalSources" [value]="source">{{ source }}</option>
+      </select>
+    </div>
+    
+    <div class="dropdown-field">
+      <label>External Source:</label>
+      <select [(ngModel)]="selectedExternalSource" [disabled]="loadingExternalSources" (change)="onExternalSourceChange()">
+        <option value="">Select External Source</option>
+        <option *ngFor="let source of externalSources" [value]="source">{{ source }}</option>
+      </select>
+    </div>
+    
+    <button class="match-button" (click)="onMatch()" [disabled]="!canMatch()">
+      <span class="material-symbols-outlined">table_chart</span>
+      View Fields
+    </button>
+  </div>
+
+  <!-- Grid Layout -->
+  <div class="grid-container">
+    <!-- First Container - Internal Fields -->
+    <div class="container-1">
+      <div class="fields-header">
+        <h3>Internal Fields</h3>
+        <span class="material-symbols-outlined">database</span>
+      </div>
+      
+      <div class="fields-list" *ngIf="!loadingFields">
+        <div class="field-item" 
+             *ngFor="let field of internalFields"
+             [class.mapped]="isFieldMapped(field, 'internal')"
+             draggable="true"
+             (dragstart)="onDragStart($event, field, 'internal')"
+             (dragend)="onDragEnd($event)">
+          <div class="field-name">{{ field.name }}</div>
+          <div class="field-type">{{ field.type }}</div>
+          <span class="drag-indicator material-symbols-outlined">drag_indicator</span>
+        </div>
+        <div class="no-fields" *ngIf="internalFields.length === 0 && selectedInternalSource">
+          <!-- <span class="material-symbols-outlined">info</span>
+          <p>No fields found</p> -->
+        </div>
+      </div>
+      
+      <div class="loading-container" *ngIf="loadingFields">
+        <div class="loader"></div>
+        <p>Loading fields...</p>
+      </div>
+    </div>
+    
+    <!-- Second Container - Mapping Area -->
+    <div class="container-2">
+      <div class="mapping-header">
+        <h3>Field Mapping</h3>
+        <div class="header-right">
+          <button class="send-mappings-button" (click)="onSendMappings()" [disabled]="fieldMappings.length === 0">
+            <span class="material-symbols-outlined">send</span>
+            Send Mappings
+          </button>
+          <span class="material-symbols-outlined">compare_arrows</span>
+        </div>
+      </div>
+      
+      <div class="mapping-content"
+           [class.drag-over]="isDragOver"
+           (dragover)="onDragOver($event)"
+           (dragleave)="onDragLeave($event)"
+           (drop)="onDrop($event)">
+        
+        <!-- Drop zone message when no mappings exist -->
+        <div class="drop-zone-message" *ngIf="fieldMappings.length === 0">
+          <span class="material-symbols-outlined">touch_app</span>
+          <p>Drag and drop fields here to create mappings</p>
+        </div>
+        
+        <!-- Field mappings list -->
+        <div class="mappings-list" *ngIf="fieldMappings.length > 0">
+          <div class="mapping-item" *ngFor="let mapping of fieldMappings" [class.complete]="mapping.isComplete">
+            <div class="mapping-row">
+              <div class="internal-side">
+                <div class="field-slot" 
+                     [class.filled]="mapping.internalField"
+                     [class.drag-over]="isDragOverSlot === mapping.id + '_internal'"
+                     (dragover)="onSlotDragOver($event, mapping.id, 'internal')"
+                     (dragleave)="onSlotDragLeave($event)"
+                     (drop)="onSlotDrop($event, mapping.id, 'internal')">
+                  <div class="field-content" *ngIf="mapping.internalField">
+                    <div class="field-name">{{ mapping.internalField.name }}</div>
+                    <div class="field-type">{{ mapping.internalField.type }}</div>
+                    <button class="remove-field-btn" (click)="removeMappingField(mapping.id, 'internal')">
+                      <span class="material-symbols-outlined">remove</span>
+                    </button>
+                  </div>
+                  <div class="empty-slot" *ngIf="!mapping.internalField">
+                    <span class="material-symbols-outlined">database</span>
+                    <span>Internal Field</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="mapping-arrow">
+                <span class="material-symbols-outlined">arrow_forward</span>
+              </div>
+              
+              <div class="external-side">
+                <div class="field-slot" 
+                     [class.filled]="mapping.externalField"
+                     [class.drag-over]="isDragOverSlot === mapping.id + '_external'"
+                     (dragover)="onSlotDragOver($event, mapping.id, 'external')"
+                     (dragleave)="onSlotDragLeave($event)"
+                     (drop)="onSlotDrop($event, mapping.id, 'external')">
+                  <div class="field-content" *ngIf="mapping.externalField">
+                    <div class="field-name">{{ mapping.externalField.name }}</div>
+                    <div class="field-type">{{ mapping.externalField.type }}</div>
+                    <button class="remove-field-btn" (click)="removeMappingField(mapping.id, 'external')">
+                      <span class="material-symbols-outlined">remove</span>
+                    </button>
+                  </div>
+                  <div class="empty-slot" *ngIf="!mapping.externalField">
+                    <span class="material-symbols-outlined">cloud</span>
+                    <span>External Field</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="remove-mapping">
+                <button class="remove-mapping-btn" (click)="removeMapping(mapping.id)">
+                  <span class="material-symbols-outlined">delete</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Third Container - External Fields -->
+    <div class="container-3">
+      <div class="fields-header">
+        <h3>External Fields</h3>
+        <span class="material-symbols-outlined">cloud</span>
+      </div>
+      
+      <div class="fields-list" *ngIf="!loadingFields">
+        <div class="field-item" 
+             *ngFor="let field of externalFields"
+             [class.mapped]="isFieldMapped(field, 'external')"
+             draggable="true"
+             (dragstart)="onDragStart($event, field, 'external')"
+             (dragend)="onDragEnd($event)">
+          <div class="field-name">{{ field.name }}</div>
+          <div class="field-type">{{ field.type }}</div>
+          <span class="drag-indicator material-symbols-outlined">drag_indicator</span>
+        </div>
+        <div class="no-fields" *ngIf="externalFields.length === 0 && selectedExternalSource">
+          <!-- <span class="material-symbols-outlined">info</span>
+          <p>No fields found</p> -->
+        </div>
+      </div>
+      
+      <div class="loading-container" *ngIf="loadingFields">
+        <div class="loader"></div>
+        <p>Loading fields...</p>
+      </div>
+    </div>
+  </div>
+  
+  <div id="snackbar" [class.show]="showSnackbar">Field mappings sent successfully!</div>
+</div>

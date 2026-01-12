@@ -1,0 +1,221 @@
+<div class="field-definition-container">
+  <!-- Header Section -->
+  <div class="page-header">
+    <div class="header-left">
+      <h1>Database Explorer</h1>
+      <p>Browse tables and schemas from your connected databases</p>
+    </div>
+    <div class="header-stats">
+      <div class="stat-card">
+        <span class="stat-value">{{ connections.length }}</span>
+        <span class="stat-label">Connections</span>
+      </div>
+      <div class="stat-card" *ngIf="selectedConnection">
+        <span class="stat-value">{{ tables.length }}</span>
+        <span class="stat-label">Tables</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Connection Selector -->
+  <div class="connection-selector-section">
+    <div class="selector-label">
+      <span class="material-symbols-outlined">database</span>
+      <span>Select Database Connection</span>
+    </div>
+    
+    <div class="custom-dropdown" [class.open]="connectionDropdownOpen">
+      <div class="dropdown-trigger" (click)="toggleConnectionDropdown()">
+        <div class="selected-connection" *ngIf="selectedConnection">
+          <img [src]="getDatabaseIcon(selectedConnection.db_type)" class="db-icon" alt="database">
+          <div class="connection-info">
+            <span class="connection-name">{{ selectedConnection.name }}</span>
+            <span class="connection-details">{{ selectedConnection.host }}:{{ selectedConnection.port }}</span>
+          </div>
+          <span class="status-indicator" [style.background-color]="getStatusColor(selectedConnection.status)"></span>
+        </div>
+        <div class="placeholder" *ngIf="!selectedConnection">
+          <span class="material-symbols-outlined">add_circle</span>
+          <span>Choose a database connection</span>
+        </div>
+        <span class="material-symbols-outlined dropdown-arrow">
+          {{ connectionDropdownOpen ? 'expand_less' : 'expand_more' }}
+        </span>
+      </div>
+
+      <div class="dropdown-menu" *ngIf="connectionDropdownOpen">
+        <div class="dropdown-search">
+          <span class="material-symbols-outlined">search</span>
+          <input type="text" placeholder="Search connections..." [(ngModel)]="searchQuery">
+        </div>
+        <div class="dropdown-items">
+          <div 
+            class="dropdown-item" 
+            *ngFor="let conn of connections"
+            (click)="selectConnection(conn)"
+            [class.selected]="selectedConnection?.id === conn.id">
+            <img [src]="getDatabaseIcon(conn.db_type)" class="db-icon-small" alt="database">
+            <div class="item-content">
+              <div class="item-name">{{ conn.name }}</div>
+              <div class="item-meta">
+                <span class="db-type">{{ conn.db_type }}</span>
+                <span class="separator">•</span>
+                <span class="host">{{ conn.host }}</span>
+              </div>
+            </div>
+            <span class="status-dot" [style.background-color]="getStatusColor(conn.status)"></span>
+          </div>
+          <div class="no-results" *ngIf="connections.length === 0">
+            <span class="material-symbols-outlined">cloud_off</span>
+            <p>No database connections found</p>
+            <small>Add a connection from the Connector Definition page</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div class="loading-state" *ngIf="loadingTables">
+    <div class="spinner"></div>
+    <p>Loading tables from {{ selectedConnection?.name }}...</p>
+  </div>
+
+  <!-- Tables Grid -->
+  <div class="tables-section" *ngIf="selectedConnection && !loadingTables">
+    <div class="section-header">
+      <h2>Tables in {{ selectedConnection.database_name }}</h2>
+      <div class="search-box">
+        <span class="material-symbols-outlined">search</span>
+        <input 
+          type="text" 
+          placeholder="Filter tables..." 
+          [(ngModel)]="searchQuery"
+          class="search-input">
+      </div>
+    </div>
+
+    <div class="tables-grid" *ngIf="filteredTables.length > 0">
+      <div 
+        class="table-card" 
+        *ngFor="let table of filteredTables"
+        (click)="selectTable(table)"
+        [class.selected]="selectedTable?.tablename === table.tablename">
+        <div class="table-card-header">
+          <div class="table-icon">
+            <span class="material-symbols-outlined">table_chart</span>
+          </div>
+          <div class="table-info">
+            <h3 class="table-name">{{ table.tablename }}</h3>
+            <span class="schema-name">{{ table.schemaname }}</span>
+          </div>
+        </div>
+        <div class="table-card-body">
+          <div class="table-stat">
+            <span class="material-symbols-outlined">view_column</span>
+            <span class="stat-text">{{ table.column_count }} columns</span>
+          </div>
+          <div class="table-stat">
+            <span class="material-symbols-outlined">storage</span>
+            <span class="stat-text">{{ table.size }}</span>
+          </div>
+        </div>
+        <div class="table-card-footer">
+          <button class="action-btn primary" (click)="viewTableData(table); $event.stopPropagation()">
+            <span class="material-symbols-outlined">visibility</span>
+            View Data
+          </button>
+          <button class="action-btn secondary">
+            <span class="material-symbols-outlined">more_horiz</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="empty-state" *ngIf="filteredTables.length === 0 && !loadingTables">
+      <span class="material-symbols-outlined">table_rows</span>
+      <h3>No tables found</h3>
+      <p *ngIf="searchQuery">Try adjusting your search query</p>
+      <p *ngIf="!searchQuery">This database doesn't contain any tables</p>
+    </div>
+  </div>
+
+  <!-- Empty State (No Connection Selected) -->
+  <div class="empty-state-main" *ngIf="!selectedConnection && !loading">
+    <div class="empty-icon">
+      <span class="material-symbols-outlined">database</span>
+    </div>
+    <h2>Select a Database Connection</h2>
+    <p>Choose a database from the dropdown above to explore its tables and schemas</p>
+  </div>
+
+  <!-- Error State -->
+  <div class="error-state" *ngIf="error">
+    <span class="material-symbols-outlined">error</span>
+    <p>{{ error }}</p>
+    <button class="retry-btn" (click)="loadConnections()">
+      <span class="material-symbols-outlined">refresh</span>
+      Retry
+    </button>
+  </div>
+</div>
+
+<!-- Table Data Modal -->
+<div class="modal-overlay" *ngIf="showTableDataModal" (click)="closeTableDataModal()">
+  <div class="modal-container" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <div class="modal-title-section">
+        <span class="material-symbols-outlined">table_view</span>
+        <div>
+          <h2>{{ tableData?.table || selectedTable?.tablename }}</h2>
+          <p *ngIf="tableData">{{ tableData.pagination.total }} rows total</p>
+        </div>
+      </div>
+      <button class="close-btn" (click)="closeTableDataModal()">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <!-- Loading State -->
+      <div class="modal-loading" *ngIf="loadingTableData">
+        <div class="spinner"></div>
+        <p>Loading table data...</p>
+      </div>
+
+      <!-- Table Data -->
+      <div class="data-table-container" *ngIf="!loadingTableData && tableData">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th class="row-number">#</th>
+              <th *ngFor="let col of tableData.columns">
+                {{ col.column_name }}
+                <span class="column-type">{{ col.data_type }}</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let row of tableData.rows; let i = index">
+              <td class="row-number">{{ i + 1 }}</td>
+              <td *ngFor="let col of tableData.columns">
+                {{ row[col.column_name] || '—' }}
+              </td>
+            </tr>
+            <tr *ngIf="tableData.rows.length === 0">
+              <td [attr.colspan]="tableData.columns.length + 1" class="empty-row">
+                No data in this table
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pagination Info -->
+      <div class="pagination-info" *ngIf="tableData">
+        <span>Showing {{ tableData.rows.length }} of {{ tableData.pagination.total }} rows</span>
+        <span *ngIf="tableData.pagination.hasMore" class="has-more">• More data available</span>
+      </div>
+    </div>
+  </div>
+</div>
